@@ -1,0 +1,25 @@
+name: Oasis RAG tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements-oasis.txt
+      - run: python -m pytest tests/oasis/test_pipeline.py tests/oasis/test_readiness.py tests/oasis/test_control.py tests/oasis/test_memory.py tests/oasis/test_publication.py tests/oasis/test_markdown.py tests/oasis/test_conversation.py -q --junitxml=output/oasis/ci-unit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oasis-unit-results
+          path: output/oasis/ci-unit.xml
+  # GPU/live jobs must be provisioned separately with an isolated knowledge DB.
+  # Never attach a runner holding hotel MySQL credentials to untrusted PRs.

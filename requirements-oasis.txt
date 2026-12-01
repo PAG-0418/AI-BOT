@@ -1,0 +1,8 @@
+# Tested minimal subset from the existing interpreter. Legacy requirements unchanged.
+fastapi==0.162.0
+uvicorn==0.34.2
+psycopg2-binary==2.9.10
+ollama==0.4.8
+pydantic==2.11.10
+pytest==8.3.5
+httpx==0.28.1

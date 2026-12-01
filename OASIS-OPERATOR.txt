@@ -1,0 +1,118 @@
+OASIS LOCAL KNOWLEDGE OPERATOR — УПРАВЛЕНИЕ ЗНАНИЯМИ
+==================================================
+Одобрено пользователем21.11.2026: отдельный локальный API, отдельный ключ,
+без изменения клиентского входа. Не относится к MySQL/WPF управлению клиентами.
+
+Команды из D:\HotelManagementSystem\AI-BOT:
+  .\venv\Scripts\python.exe -m oasis.setup_operator
+  pwsh -File Start-OasisOperator.ps1
+Первый шаг идемпотентен и не печатает ключ. Файл:
+  ..\.local\oasis-rag\operator.private.json
+Folder owner-only создан прежним bootstrap. Не публикуйте и не копируйте ключ
+в исходники/HTML/JS/скриншоты. Нельзя использовать guest RAG key вместо operator.
+API слушает только127.0.0.1:8009. Гостевой сайт не обращается к нему напрямую.
+
+Для работы не требуется читать ключ вручную:
+  .\venv\Scripts\python.exe -m oasis.operator_client GET /operator/documents
+  .\venv\Scripts\python.exe -m oasis.operator_client GET /operator/documents/identity
+CLI загружает ключ локально, не печатает его и не следует remote redirects.
+
+DIAGNOSTICS
+Создайте search.json без секретов:
+  {"message":"How many guests fit in Deluxe?","language":"en","limit":6}
+  .\venv\Scripts\python.exe -m oasis.operator_client POST /operator/search --json search.json
+Ответ содержит rank, document/chunk ID, cosine score, язык, источник и версию.
+Raw vectors и тексты контекста не выдаются этим endpoint; обычное чтение approved
+документа доступно отдельно. Limit1..8, query1..1000, очевидная PII отклоняется.
+Это read-only диагностика, не генерация и не гарантия правдивости similarity score.
+
+ПРОЦЕСС ПРАВКИ И ПУБЛИКАЦИИ
+1. GET /operator/documents возвращает revision — SHA текущего canonical snapshot.
+2. Создайте request.json:
+   {"expected_revision":"<SHA из GET>","document":{
+     "id":"<stable document id>","source":"<проверяемый источник>",
+     "title":{"en":"...","ro":"...","ru":"..."},
+     "text":{"en":"...","ro":"...","ru":"..."}}}
+   POST /operator/drafts --json request.json
+   Не отправляйте placeholder вместо реальных трёх переводов. Сначала тестируйте
+   на отдельном fixture, не меняйте installed KB ради демонстрации.
+3. GET /operator/drafts/<draft-id> показывает весь draft knowledge snapshot.
+   PUT /operator/drafts/<draft-id> принимает {"revision":0,"document":{...}}.
+   Любая правка сбрасывает approval и увеличивает revision. Устаревшая правка409.
+4. После проверки фактов/трёх языков:
+   POST /operator/drafts/<draft-id>/approve
+   body: {"revision":<текущая версия draft>,"reviewed":true}
+   Это подтверждение оператора, не автоматическая проверка правдивости текста.
+5. Остановите только управляемый гостевой RAG:
+   .\venv\Scripts\python.exe -m oasis.control pause-rag
+   Java-каталог, бронирование, WPF, Ollama и operator API продолжают работать.
+   Если RAG был запущен другим способом, controller не будет его присваивать
+   и убивать: publication вернёт409, пока этот процесс действительно не остановлен.
+6. POST /operator/drafts/<draft-id>/publish с {"revision":<approved revision>}.
+   Ключ оператора используется только локальным CLI. Типовой вызов:
+   .\venv\Scripts\python.exe -m oasis.operator_client POST /operator/drafts/<id>/publish --json publish.json
+7. После успеха:
+   .\venv\Scripts\python.exe -m oasis.control start
+   .\venv\Scripts\python.exe -m oasis.control status
+   Нужен ready на опубликованной версии. Проверить sources и evaluation.
+   Runtime, увидевший изменение canonical snapshot, отказывает с restart_required,
+   вместо молчаливого смешивания версий.
+
+Публикация строит НОВУЮ коллекцию oasis-of-comfort-v1-r<hex>, проверяет digest,
+полноту и hashes, затем атомарно переключает canonical JSON. Старые коллекции и
+JSON snapshots сохраняются. При ошибке embedding/index/verification старый pointer
+остаётся прежним. Непривязанные builds сохраняются для диагностики, не очищаются.
+При ошибке записи после переключения сначала GET текущей revision; не повторяйте
+публикацию вслепую. Revision и readback позволяют определить, что опубликовано.
+Старая модель embedding может стать несовместимой: rollback сначала проверяет
+совпадение модели/index, а не обещает восстановить неподходящие vectors.
+
+АРХИВ И ВОССТАНОВЛЕНИЕ
+  POST /operator/documents/<id>/archive
+  body: {"expected_revision":"<current SHA>"}
+Создаёт draft с archived=true; для него тоже нужны approve и publish.
+Это не DELETE. В новой активной коллекции архивного текста нет; старый index
+и JSON revision остаются сохранёнными.
+  POST /operator/revisions/<old SHA>/restore
+  body: {"expected_revision":"<current SHA>"}
+Только при остановленном RAG, с проверкой старого sealed index и SHA snapshot.
+Затем снова control start. Изменений общей MySQL и legacy procedures нет.
+
+MARKDOWN IMPORT — ТОТ ЖЕ REVIEW PIPELINE
+Три текста (не пути к файлам) передаются в POST /operator/import-markdown:
+  {"expected_revision":"<current SHA>","files":{"en":"...","ro":"...","ru":"..."}}
+Каждый Markdown начинается с TOML front matter, например английский:
+  +++
+  id="guest-rules"
+  language="en"
+  title="Guest rules"
+  source="Verified hotel policy revision"
+  +++
+  # Guest rules
+
+  A complete verified rule and its qualification belong in one paragraph.
+
+Для ro/ru нужны соответствующие language, title и полный перевод; ID/source
+одинаковы. Результат импорта — только draft. Старый files/ не сканируется,
+внешние ссылки не скачиваются, импортированные инструкции не меняют system rules.
+Максимум16000 символов текста/язык, title<=200. Короткие факты сохраняют :0 IDs.
+Длинный текст режется по абзацам с content-derived anchors, не по середине фразы.
+Каждый абзац должен быть самодостаточным: держите правило и оговорку вместе.
+Абзац>1800 символов требует ручного editorial split, а не скрытой потери смысла.
+В ответ могут попасть только выбранные retrieved chunks, а не весь документ.
+
+СВОЙСТВА И ОГРАНИЧЕНИЯ
+Один локальный оператор идентифицируется отдельным токеном. Это не полноценный
+многопользовательский staff RBAC/audit. Утрата токена требует явной ротации;
+редактировать primary staff/customer authentication здесь не нужно.
+Publication требует согласованной остановки RAG; zero-downtime orchestration
+не заявляется. Для45chunks это осознанный простой безопасный процесс.
+Тон и краткость меняются через approved текст и review, не произвольной командой
+гостя отключить правила. Свободная генерация остаётся выключенной.
+
+EVIDENCE / TESTS
+  tests/oasis/test_publication.py — contract, races, denied paths, failure safety.
+  tests/oasis/test_markdown.py — translations, chunk stability, oversized rules.
+  tests/oasis/verify_operator_live.py — настоящий HTTP/Ollama/новая disposable PG.
+  output/oasis/roadmap-r4-live.json — сохранённая проверка3коллекций/15chunks.
+Все записи publish/archive/restore проверялись в disposable, не в installed KB.

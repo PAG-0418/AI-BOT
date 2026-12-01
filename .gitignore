@@ -50,4 +50,19 @@ Thumbs.db
 
 .env
 
+# Local RAG logs, evaluation runs and test XML (reviewed public report is elsewhere).
+output/oasis/
+
+# Private configuration, runtime artifacts and local caches.
+.env.*
+!.env.example
+*.private.json
+.local/
+__pycache__/
+.pytest_cache/
+.venv/
+output/
+*.dump
+*.backup
+
 *.mp4

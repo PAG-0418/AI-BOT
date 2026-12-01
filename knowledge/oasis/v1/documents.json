@@ -1,0 +1,157 @@
+{
+  "collection": "oasis-of-comfort-v1",
+  "version": "2026-11-20.1",
+  "reviewed_at": "2026-11-20",
+  "documents": [
+    {
+      "id": "identity",
+      "source": "hotel-site/hotel-site/src/main/resources/application.properties; docs/site-ui-polish.md",
+      "title": {"en": "Hotel identity and concept", "ro": "Identitatea și conceptul hotelului", "ru": "Название и концепция гостиницы"},
+      "text": {
+        "en": "The hotel is called Oasis of Comfort. The website follows a Modern European Boutique Hotel design: restrained colours, clear typography and room photographs. This is a portfolio demonstration; the visual concept does not confirm any particular location or service.",
+        "ro": "Hotelul se numește Oasis of Comfort. Site-ul urmează un design Modern European Boutique Hotel: culori discrete, tipografie clară și fotografii ale camerelor. Este o demonstrație de portofoliu; conceptul vizual nu confirmă o anumită locație sau un serviciu.",
+        "ru": "Гостиница называется Oasis of Comfort. Сайт оформлен в стиле Modern European Boutique Hotel: сдержанные цвета, ясная типографика и фотографии номеров. Это демонстрационный проект для портфолио; визуальная концепция не подтверждает конкретное местоположение или услуги."
+      }
+    },
+    {
+      "id": "categories",
+      "source": "database/oasis-stage5/08-test-fixture.sql.in; docs/primary-candidate-stage51.txt",
+      "title": {"en": "Room categories and catalogue", "ro": "Categorii de camere și catalog", "ru": "Категории и каталог номеров"},
+      "text": {
+        "en": "Oasis of Comfort has 25 physical rooms in three categories: Standard (10 rooms, 101–110), Deluxe (10 rooms, 201–210) and Suite (5 rooms, 301–305). No other room categories are confirmed. Search the catalogue for availability on your dates.",
+        "ro": "Oasis of Comfort are 25 de camere fizice în trei categorii: Standard (10 camere, 101–110), Deluxe (10 camere, 201–210) și Suite (5 camere, 301–305). Nu sunt confirmate alte categorii. Căutați în catalog disponibilitatea pentru datele dorite.",
+        "ru": "В Oasis of Comfort 25 физических номеров трёх категорий: Standard (10 номеров, 101–110), Deluxe (10 номеров, 201–210) и Suite (5 номеров, 301–305). Другие категории не подтверждены. Доступность на нужные даты проверяйте в каталоге."
+      }
+    },
+    {
+      "id": "standard",
+      "source": "database/oasis-stage5/08-test-fixture.sql.in; hotel-site/hotel-site/src/main/java/com/grandstay/hotel/customer/stay/CustomerStayService.java",
+      "title": {"en": "Standard capacity", "ro": "Capacitatea Standard", "ru": "Вместимость Standard"},
+      "text": {
+        "en": "Standard rooms 101–110 accommodate up to 2 guests in total, including children. At least one adult is required. Capacity is stored for each physical room; the selected room's current capacity is checked during search and booking.",
+        "ro": "Camerele Standard 101–110 găzduiesc cel mult 2 oaspeți în total, inclusiv copiii. Este necesar cel puțin un adult. Capacitatea este stabilită pentru fiecare cameră fizică și verificată la căutare și rezervare.",
+        "ru": "Номера Standard 101–110 рассчитаны максимум на 2 гостей всего, включая детей. Необходим хотя бы один взрослый. Вместимость хранится для каждого физического номера и проверяется при поиске и бронировании."
+      }
+    },
+    {
+      "id": "deluxe",
+      "source": "database/oasis-stage5/08-test-fixture.sql.in; hotel-site/hotel-site/src/main/java/com/grandstay/hotel/customer/stay/CustomerStayService.java",
+      "title": {"en": "Deluxe capacity", "ro": "Capacitatea Deluxe", "ru": "Вместимость Deluxe"},
+      "text": {
+        "en": "Deluxe rooms 201–210 accommodate up to 3 guests in total, including children. For example, 2 adults and 1 child fit within that limit. At least one adult is required; the specific physical room's capacity is checked on the server.",
+        "ro": "Camerele Deluxe 201–210 găzduiesc cel mult 3 oaspeți în total, inclusiv copiii. De exemplu, 2 adulți și 1 copil se încadrează în limită. Este necesar cel puțin un adult; serverul verifică capacitatea camerei fizice alese.",
+        "ru": "Номера Deluxe 201–210 рассчитаны максимум на 3 гостей всего, включая детей. Например, 2 взрослых и 1 ребёнок укладываются в этот предел. Необходим хотя бы один взрослый; сервер проверяет вместимость конкретного физического номера."
+      }
+    },
+    {
+      "id": "suite",
+      "source": "database/oasis-stage5/08-test-fixture.sql.in; hotel-site/hotel-site/src/main/java/com/grandstay/hotel/customer/stay/CustomerStayService.java",
+      "title": {"en": "Suite for four guests and families", "ro": "Suite pentru patru oaspeți și familii", "ru": "Suite для четырёх гостей и семьи"},
+      "text": {
+        "en": "Suite rooms 301–305 accommodate up to 4 guests in total, including children. A party of 4 adults or 2 adults and 2 children needs a Suite under the current capacity rules. At least one adult is required. Availability still depends on the selected dates and physical room.",
+        "ro": "Camerele Suite 301–305 găzduiesc cel mult 4 oaspeți în total, inclusiv copiii. Un grup de 4 adulți sau 2 adulți și 2 copii are nevoie de Suite conform regulilor actuale de capacitate. Este necesar cel puțin un adult. Disponibilitatea depinde de date și de camera fizică aleasă.",
+        "ru": "Номера Suite 301–305 рассчитаны максимум на 4 гостей всего, включая детей. По текущим правилам вместимости для 4 взрослых или 2 взрослых и 2 детей нужен Suite. Необходим хотя бы один взрослый. Доступность зависит от дат и конкретного физического номера."
+      }
+    },
+    {
+      "id": "guest-rules",
+      "source": "database/oasis-stage5/08-test-fixture.sql.in; hotel-site/hotel-site/src/main/java/com/grandstay/hotel/customer/stay/guests/GuestParty.java",
+      "title": {"en": "Adults, children and child ages", "ro": "Adulți, copii și vârsta copiilor", "ru": "Взрослые, дети и возраст детей"},
+      "text": {
+        "en": "Every booking requires at least 1 adult. The configured adult age is 18; children are aged 0–17. Select the number of adults and children and enter each child's age. All children, including infants, count towards physical room capacity. Ages and tariffs are hotel configuration, not rules invented by this assistant.",
+        "ro": "Fiecare rezervare necesită cel puțin 1 adult. Vârsta de adult configurată este 18 ani; copiii au 0–17 ani. Selectați numărul adulților și copiilor și introduceți vârsta fiecărui copil. Toți copiii, inclusiv sugarii, sunt incluși în capacitatea camerei. Vârstele și tarifele sunt configurate de hotel.",
+        "ru": "Для каждого бронирования нужен минимум 1 взрослый. Настроенная граница взрослого возраста — 18 лет; дети — 0–17 лет. Выберите число взрослых и детей и укажите возраст каждого ребёнка. Все дети, включая младенцев, учитываются во вместимости физического номера. Возрастные границы и тарифы задаются настройками гостиницы."
+      }
+    },
+    {
+      "id": "price-calculation",
+      "source": "database/oasis-stage5/04-tested-routines.sql.in; docs/guest-composition/; docs/primary-candidate-stage51.txt",
+      "title": {"en": "Server calculation of a stay price", "ro": "Calculul prețului pe server", "ru": "Серверный расчёт стоимости проживания"},
+      "text": {
+        "en": "The server calculates the stay price using the physical room's base nightly rate, included guests, extra-adult charges, child-age rules and number of nights. Extra guests do not automatically mean a surcharge. Only the booking form's server quote is authoritative; this assistant cannot quote a current price or change a tariff. Rates in this portfolio are explicitly test tariffs.",
+        "ro": "Serverul calculează prețul folosind tariful de bază pe noapte al camerei fizice, oaspeții incluși, suplimentele pentru adulți, regulile de vârstă ale copiilor și numărul de nopți. Oaspeții în plus nu înseamnă automat un supliment. Doar oferta serverului din formular este autoritară; asistentul nu poate oferi un preț actual sau modifica tariful. Tarifele din portofoliu sunt de test.",
+        "ru": "Сервер рассчитывает стоимость по базовой цене физического номера за ночь, числу включённых гостей, доплате за взрослых, возрастным правилам для детей и числу ночей. Дополнительный гость не обязательно увеличивает цену. Авторитетен только серверный расчёт в форме бронирования; ассистент не выдаёт актуальную ценовую оферту и не меняет тариф. В портфолио используются явно тестовые тарифы."
+      }
+    },
+    {
+      "id": "test-tariffs",
+      "source": "database/oasis-stage5/08-test-fixture.sql.in; database/oasis-stage5/04-tested-routines.sql.in",
+      "title": {"en": "Demonstration extra adult and child tariff rules", "ro": "Reguli demonstrative pentru suplimente adulți și copii", "ru": "Демонстрационные доплаты за взрослых и детей"},
+      "text": {
+        "en": "The reviewed test configuration includes 2 guests in the base room rate. An extra adult outside that allowance adds 20 USD per night. A child aged 0–5 adds 0 USD; a child aged 6–17 outside the included allowance adds 10 USD per night. Adults use included places first, then older children. These are demonstration rules, not a current commercial offer: confirm the current server quote in the booking form.",
+        "ro": "Configurația de test verificată include 2 oaspeți în tariful de bază. Un adult peste această limită adaugă 20 USD pe noapte. Un copil de 0–5 ani adaugă 0 USD; unul de 6–17 ani peste limita inclusă adaugă 10 USD pe noapte. Locurile incluse sunt alocate întâi adulților, apoi copiilor mai mari. Sunt reguli demonstrative, nu o ofertă comercială actuală: verificați calculul serverului în formular.",
+        "ru": "В проверенной тестовой конфигурации базовый тариф включает 2 гостей. Дополнительный взрослый сверх включённых мест добавляет 20 USD за ночь. Ребёнок 0–5 лет добавляет 0 USD; ребёнок 6–17 лет сверх включённых мест — 10 USD за ночь. Включённые места сначала занимают взрослые, затем старшие дети. Это демонстрационные правила, а не актуальная коммерческая оферта: сверяйте серверный расчёт в форме бронирования."
+      }
+    },
+    {
+      "id": "booking-process",
+      "source": "hotel-site/hotel-site/src/main/java/com/grandstay/hotel/customer/stay/CustomerStayService.java; hotel-site/hotel-site/src/main/resources/templates/customer-stay-form.html",
+      "title": {"en": "How to book on the website", "ro": "Cum rezervați pe site", "ru": "Как забронировать на сайте"},
+      "text": {
+        "en": "To book, register or sign in, verify your email and complete the required guest profile. Choose arrival and departure dates, adults, children and ages; search the catalogue, select a suitable physical room, review the server quote and confirm. The server checks availability and capacity again when saving. The assistant only explains the process and never creates or modifies a booking.",
+        "ro": "Pentru rezervare, înregistrați-vă sau autentificați-vă, confirmați emailul și completați profilul necesar. Alegeți datele de sosire și plecare, adulții, copiii și vârstele; căutați în catalog, selectați camera fizică potrivită, verificați calculul serverului și confirmați. Serverul verifică din nou disponibilitatea și capacitatea la salvare. Asistentul doar explică procesul și nu creează sau modifică rezervări.",
+        "ru": "Для бронирования зарегистрируйтесь или войдите, подтвердите email и заполните необходимые данные профиля гостя. Выберите даты заезда и выезда, взрослых, детей и их возраст; найдите подходящий физический номер в каталоге, проверьте серверный расчёт и подтвердите. При сохранении сервер повторно проверяет доступность и вместимость. Ассистент лишь объясняет процесс и не создаёт и не изменяет бронирования."
+      }
+    },
+    {
+      "id": "account",
+      "source": "hotel-site/hotel-site/src/main/java/com/grandstay/hotel/customer/security/CustomerSecurityConfiguration.java; hotel-site/hotel-site/src/main/resources/templates/customer-stays.html",
+      "title": {"en": "Registration and personal account", "ro": "Înregistrare și cont personal", "ru": "Регистрация и личный кабинет"},
+      "text": {
+        "en": "The website supports registration, sign-in, email verification and password recovery. In your personal account you can view your own bookings with stay dates, room, adults, children, child ages, status and total. Do not send passwords, verification codes or personal booking details to the assistant. The assistant cannot access your account or another guest's records.",
+        "ro": "Site-ul permite înregistrarea, autentificarea, confirmarea emailului și recuperarea parolei. În contul personal puteți vedea propriile rezervări: date, cameră, adulți, copii, vârste, stare și total. Nu trimiteți asistentului parole, coduri de verificare sau date personale ale rezervării. Asistentul nu poate accesa contul sau datele altui oaspete.",
+        "ru": "На сайте есть регистрация, вход, подтверждение email и восстановление пароля. В личном кабинете видны собственные бронирования: даты, номер, взрослые, дети, возраст детей, статус и итог. Не отправляйте ассистенту пароли, коды подтверждения или личные данные бронирования. Ассистент не имеет доступа к вашему аккаунту или записям других гостей."
+      }
+    },
+    {
+      "id": "cancellation",
+      "source": "docs/primary-candidate-stage51.txt; hotel-site/hotel-site/src/main/java/com/grandstay/hotel/customer/stay/CustomerStayService.java",
+      "title": {"en": "Cancellation and refunds", "ro": "Anulare și rambursări", "ru": "Отмена и возврат средств"},
+      "text": {
+        "en": "Staff can cancel a booking in the desktop application; the cancellation is reflected on the website and releases its dates. Confirmed cancellation deadlines, penalties and refund conditions are not documented. Ask hotel staff about those conditions. The assistant cannot cancel or amend bookings and cannot promise a refund or free cancellation.",
+        "ro": "Personalul poate anula rezervarea în aplicația desktop; anularea apare pe site și eliberează datele. Nu sunt documentate termene, penalități sau condiții de rambursare confirmate. Întrebați personalul despre acestea. Asistentul nu poate anula sau modifica rezervări și nu poate promite rambursarea sau anularea gratuită.",
+        "ru": "Сотрудник может отменить бронирование в desktop-приложении; отмена отражается на сайте и освобождает даты. Подтверждённые сроки отмены, штрафы и условия возврата не задокументированы. Уточняйте их у сотрудников. Ассистент не отменяет и не изменяет бронирования и не обещает возврат или бесплатную отмену."
+      }
+    },
+    {
+      "id": "unknown-services",
+      "source": "hotel-site/hotel-site/src/main/resources/application.properties; docs/primary-candidate-stage51.txt",
+      "title": {"en": "Unconfirmed amenities and services", "ro": "Facilități și servicii neconfirmate", "ru": "Неподтверждённые удобства и услуги"},
+      "text": {
+        "en": "Verified hotel information does not specify a pool, parking, restaurant, Wi-Fi, breakfast, airport transfer or accessibility facilities. This means these services are unconfirmed, not that they do not exist. Demo presentation cards and photographs are not evidence of an included amenity. Please ask hotel staff for confirmation.",
+        "ro": "Informațiile verificate nu precizează existența piscinei, parcării, restaurantului, Wi-Fi, micului dejun, transferului aeroportuar sau facilităților de accesibilitate. Aceste servicii sunt neconfirmate, nu neapărat inexistente. Cardurile și fotografiile demonstrative nu confirmă facilități incluse. Întrebați personalul pentru confirmare.",
+        "ru": "В проверенной информации не указаны бассейн, парковка, ресторан, Wi-Fi, завтрак, трансфер или специальные удобства для доступности. Эти услуги не подтверждены; это не означает, что их нет. Демонстрационные карточки и фотографии не подтверждают включённые удобства. Уточняйте сведения у сотрудников."
+      }
+    },
+    {
+      "id": "unknown-contact",
+      "source": "hotel-site/hotel-site/src/main/resources/application.properties",
+      "title": {"en": "Address, contacts and check-in times", "ro": "Adresă, contacte și ore de cazare", "ru": "Адрес, контакты и время заезда"},
+      "text": {
+        "en": "A real hotel address, telephone number, reservation email and check-in/check-out times have not been verified for this portfolio. The configuration contains fictional/demo contact and schedule values; they must not be presented as real hotel details. Ask hotel staff for confirmed contacts and arrival/departure times.",
+        "ro": "Nu au fost verificate pentru acest portofoliu o adresă reală, un telefon, un email de rezervări sau ore de check-in/check-out. Configurația conține valori fictive și demonstrative; acestea nu trebuie prezentate ca date reale ale hotelului. Solicitați personalului contacte și ore confirmate.",
+        "ru": "Для портфолио не подтверждены реальный адрес, телефон, email бронирования и время заезда/выезда. В конфигурации есть вымышленные демонстрационные контакты и расписание; их нельзя выдавать за реальные сведения гостиницы. Уточняйте подтверждённые контакты и время у сотрудников."
+      }
+    },
+    {
+      "id": "live-search",
+      "source": "hotel-site/hotel-site/src/main/java/com/grandstay/hotel/customer/stay/CustomerStayService.java; docs/primary-candidate-stage51.txt",
+      "title": {"en": "Live availability, prices and language", "ro": "Disponibilitate, prețuri și limbă", "ru": "Актуальная доступность, цены и язык"},
+      "text": {
+        "en": "Current room availability and price must be checked in the website catalogue and booking form for your dates and guest party. The assistant has no live reservation access and cannot guarantee a free room. The site and assistant support English, Romanian and Russian. Changing the site language preserves the selected booking details.",
+        "ro": "Disponibilitatea și prețul actual trebuie verificate în catalog și formular pentru datele și componența grupului ales. Asistentul nu accesează rezervările în timp real și nu poate garanta o cameră liberă. Site-ul și asistentul oferă engleză, română și rusă. Schimbarea limbii păstrează datele de rezervare selectate.",
+        "ru": "Актуальные доступность и цену проверяйте в каталоге и форме бронирования для выбранных дат и состава гостей. Ассистент не имеет доступа к бронированиям в реальном времени и не гарантирует свободный номер. Сайт и ассистент поддерживают английский, румынский и русский. Переключение языка сохраняет выбранные данные бронирования."
+      }
+    },
+    {
+      "id": "galleries",
+      "source": "docs/room-photography-stage4.md; hotel-site/hotel-site/src/main/resources/static/images/rooms/physical/README.md",
+      "title": {"en": "Individual room photographs", "ro": "Fotografii individuale ale camerelor", "ru": "Индивидуальные фотографии номеров"},
+      "text": {
+        "en": "Each of the 25 physical rooms has three individual gallery images: bedroom, bathroom and overall view, for 75 originals in total. These are labelled AI-generated demonstration images. They illustrate the portfolio design and do not independently confirm room amenities or commercial promises.",
+        "ro": "Fiecare dintre cele 25 de camere are trei imagini individuale: dormitor, baie și vedere generală, în total 75 de originale. Sunt marcate drept imagini demonstrative generate de AI. Ilustrează designul portofoliului și nu confirmă independent facilități sau promisiuni comerciale.",
+        "ru": "Для каждого из 25 физических номеров есть три индивидуальных изображения: спальня, ванная и общий вид, всего 75 оригиналов. Они отмечены как демонстрационные изображения, созданные ИИ. Они иллюстрируют дизайн портфолио и сами по себе не подтверждают удобства или коммерческие обещания."
+      }
+    }
+  ]
+}
